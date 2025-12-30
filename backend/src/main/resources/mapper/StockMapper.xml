@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicine.mapper.StockMapper">
+    
+    <select id="selectNearExpiryStocks" resultType="com.medicine.entity.Stock">
+        SELECT *
+        FROM stock
+        WHERE expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL #{days} DAY)
+          AND is_expired = 0
+        ORDER BY expiry_date ASC
+    </select>
+    
+    <select id="selectExpiredStocks" resultType="com.medicine.entity.Stock">
+        SELECT *
+        FROM stock
+        WHERE expiry_date &lt; CURDATE()
+          AND is_expired = 1
+        ORDER BY expiry_date ASC
+    </select>
+    
+</mapper>
+
+

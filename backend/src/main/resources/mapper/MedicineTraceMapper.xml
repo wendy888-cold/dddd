@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.medicine.mapper.MedicineTraceMapper">
+    
+    <select id="selectByElectronicCode" resultType="com.medicine.entity.MedicineTrace">
+        SELECT mt.*, m.medicine_name, w.warehouse_name
+        FROM medicine_trace mt
+        LEFT JOIN medicine m ON mt.medicine_id = m.id
+        LEFT JOIN warehouse w ON mt.warehouse_id = w.id
+        WHERE mt.electronic_code = #{electronicCode}
+        ORDER BY mt.operation_time ASC
+    </select>
+    
+</mapper>
+
